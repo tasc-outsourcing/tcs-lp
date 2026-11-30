@@ -5,10 +5,12 @@
 // Why: the design system's glass and glow effects use very large blurs
 // (filter: blur(150px) and blur(260px) on the glows, backdrop-filter: blur(140px)
 // on the dark cards). iPhone browsers (Safari and Chrome for iOS, both WebKit)
-// draw each one into a separate layer that grows by several times the blur radius,
-// so on this page they needed hundreds of MB of graphics memory. On a live test on
-// 28 Nov 2026 the page took about 10 seconds to draw on an iPhone, showed white
-// areas, and reset while scrolling. page.css switches these blurs off.
+// redraw a filter blur in software for every tile it touches, with no cached
+// result, so at these radii painting is slow and needs large temporary buffers.
+// On a live test on 28 Nov 2026 the page took about 10 seconds to draw on an
+// iPhone, showed white areas, and reset while scrolling, most likely because the
+// tab ran short of memory. page.css switches these blurs off. See README.md,
+// "iPhone rendering".
 
 const test = require("node:test");
 const assert = require("node:assert/strict");

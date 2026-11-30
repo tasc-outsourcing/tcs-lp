@@ -126,7 +126,9 @@ node --test "Saudization Webinar 2027/tests/page.test.js" "Saudization Webinar 2
 
 ## iPhone rendering
 
-The design system's glows use `filter: blur(150px)` and `blur(260px)`, and its glass cards use `backdrop-filter: blur(140px)`. iPhone browsers (Safari, and Chrome for iOS, which uses the same engine) draw each of these into its own layer, and the layer grows by several times the blur radius. On this page that came to several hundred MB of graphics memory. After go-live on 28 Nov 2026, the page took about 10 seconds to draw on an iPhone, showed white areas and reset while scrolling.
+The design system's glows use `filter: blur(150px)` and `blur(260px)`, and its glass cards use `backdrop-filter: blur(140px)`. iPhone browsers (Safari, and Chrome for iOS, which uses the same engine, WebKit) do not hand a `filter` blur to the GPU. They redraw it in software for every screen tile it touches, each time that tile is painted, and keep no cached result. At these radii every tile needs a large temporary buffer, so painting is slow and memory use spikes. The `backdrop-filter` cards are cheaper, because WebKit composites them, but a 140px blur still adds work while the page scrolls behind them.
+
+After go-live on 28 Nov 2026, the page took about 10 seconds to draw on an iPhone, showed white areas and reset while scrolling. The likeliest explanation is that the tab ran short of memory. WebKit then stops painting ahead of the screen, which leaves white areas, and Chrome for iOS silently reloads a tab whose process was stopped, which looks like a reset. The blurs were the biggest paint cost on the page; the tracking scripts that Google Tag Manager loads on every page add to the memory load.
 
 The end of `page.css` switches those blurs off and redraws each glow as a soft radial fade of the same gradient. `tests/styles.test.js` fails if a blur over 40px from `bundle.css` can reach the page again. Keep both if `bundle.css` is replaced with a newer copy of the design system.
 
