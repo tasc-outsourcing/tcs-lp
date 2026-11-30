@@ -138,10 +138,12 @@ body.lp{margin:0}
 
 /* iPhone rendering (fixed 28 Nov 2026). The design system's glows use filter: blur(150px) and blur(260px),
    and its glass cards backdrop-filter: blur(140px). iPhone browsers (Safari and Chrome for iOS, both WebKit)
-   draw each of these into its own layer, which grows by several times the blur radius: several hundred MB
-   on this page. The live page took about 10 seconds to draw on an iPhone, showed white areas and reset
-   while scrolling. These rules switch the large blurs off and redraw each glow as a soft radial fade of
-   the same gradient, which needs no filter. tests/styles.test.js keeps it that way.
+   do not hand a filter blur to the GPU: they redraw it in software for every tile it touches, each time
+   the tile is painted, with no cached result. At these radii that is slow and needs large temporary
+   buffers. The live page took about 10 seconds to draw on an iPhone, showed white areas and reset while
+   scrolling, most likely because the tab ran short of memory. These rules switch the large blurs off and
+   redraw each glow as a soft radial fade of the same gradient, which needs no filter.
+   tests/styles.test.js keeps it that way. See README.md, "iPhone rendering".
    Unlike the rest of this file these rules are not scoped to a wb- class: they use the same selectors as
    bundle.css so they win the cascade, and they should apply on both pages. */
 .lp-glow,.lp-glow--dark{filter:none}
