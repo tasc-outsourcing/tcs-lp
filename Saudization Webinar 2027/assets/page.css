@@ -64,11 +64,10 @@ body.lp{margin:0}
 .wb-agenda-list__text{margin-top:var(--spacing-xs);color:var(--text-secondary)}
 .wb-agenda__note{margin-top:var(--space-32);font-size:14px;line-height:20px;color:var(--text-secondary)}
 
-/* ---------- Hosts (ConsultantCard with initials) ---------- */
+/* ---------- Hosts (ConsultantCard with photo, title and company) ---------- */
 .wb-host{align-items:flex-start;padding:var(--space-24);border:1px solid var(--border-primary)}
-.wb-host__initial{display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-weight:600;font-size:30px;line-height:40px;color:var(--text-secondary)}
 .wb-host .lp-consultant__role{font-family:var(--font-heading);font-weight:600;color:var(--text-brand)}
-.wb-host__bio{margin-top:var(--spacing-lg);font-size:14px;line-height:20px;color:var(--text-secondary)}
+.wb-host__company{margin-top:var(--spacing-xs);font-size:14px;line-height:20px;color:var(--text-secondary)}
 
 /* ---------- Dark band over the Riyadh photo ---------- */
 .wb-band .lp-hero__bg img{object-position:center 40%}
@@ -111,6 +110,8 @@ body.lp{margin:0}
     .wb-hero .lp-hero__bg::after{background:linear-gradient(180deg,color-mix(in srgb,var(--bg-dark-top) 94%,transparent) 0%,color-mix(in srgb,var(--bg-surface-dark) 82%,transparent) 100%)}
   }
   .wb-agenda__media{min-height:0;aspect-ratio:4/3}
+  /* Three hosts side by side only fit on a wide screen; below that, one card per row, no wider than the FAQ. */
+  .wb-hosts{grid-template-columns:minmax(0,1fr);max-width:820px;margin-inline:auto}
 }
 @media (max-width:760px){
   .wb-header__meta{display:none}
@@ -125,7 +126,7 @@ body.lp{margin:0}
   .wb-form-grid .lp-input,.wb-form-grid .lp-select{font-size:16px}
   .wb-agenda{gap:var(--space-32)}
   .wb-host{padding:var(--space-20)}
-  .wb-host .lp-consultant__photo{width:var(--space-64);height:var(--space-64);font-size:24px;line-height:32px}
+  .wb-host .lp-consultant__photo{width:var(--space-64);height:var(--space-64)}
   .wb-proof__num{font-size:48px;line-height:58px}
   .wb-band__title{font-size:30px;line-height:40px}
   .wb-faq .lp-accordion summary{padding:var(--spacing-xl)}

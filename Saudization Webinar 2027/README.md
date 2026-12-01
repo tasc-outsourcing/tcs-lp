@@ -24,11 +24,13 @@ The no-slash paths redirect to the slash versions (`vercel.json`). Both pages ar
 | `assets/page.css` | The few layout rules the approved design needs, using design system tokens only |
 | `assets/tokens.css`, `assets/bundle.css` | Copies of the repo's design system, frozen for this page |
 | `assets/hero-presenter.jpg`, `assets/agenda-tablet.jpg`, `assets/riyadh-skyline.jpg` | Section photos |
+| `assets/host-albatul.jpg`, `assets/host-fawaz.jpg`, `assets/host-khaled.jpg` | Host photos, 200x200, cropped from the supplied host photos (the same crops as the HubSpot invite email) |
 | `assets/tcs-logo.png`, `assets/tcs-logo-white.png` | Supplied TCS logos (never redraw them) |
 | `assets/share-1200x630.jpg` | Open Graph and Twitter share image, 1200x630 |
 | `assets/saudization-webinar-2027.ics` | "Add to calendar" file: 15 Dec 2026, 08:00 to 09:00 UTC |
 | `tests/page.test.js` | Unit tests for `page.js` |
 | `tests/styles.test.js` | Checks that `page.css` switches off the design system's large blurs (see "iPhone rendering" below) |
+| `tests/hosts.test.js` | Checks the hosts section: the three confirmed hosts in order, a photo for each, and no placeholders |
 | `README.md` | This file |
 
 `scripts/build-multi-lp.sh` copies this folder to `dist/saudization-webinar-2027/` and then deletes `README.md` and `tests/` from the copy, so neither is served.
@@ -121,7 +123,7 @@ The GTM setup steps (LinkedIn conversion, Meta `Lead`, GA4) and the test registr
 From the repo root (Node 18 or later; no dependencies):
 
 ```bash
-node --test "Saudization Webinar 2027/tests/page.test.js" "Saudization Webinar 2027/tests/styles.test.js"
+node --test "Saudization Webinar 2027/tests/page.test.js" "Saudization Webinar 2027/tests/styles.test.js" "Saudization Webinar 2027/tests/hosts.test.js"
 ```
 
 ## iPhone rendering
@@ -149,4 +151,6 @@ Then open `http://localhost:8080/saudization-webinar-2027/`. Do not submit the f
 
 ## Copy still to confirm
 
-Text in square brackets in the pages (host surnames, titles and bios, the 23 May date) is a deliberate placeholder. Leave it visible as normal text until it is confirmed.
+Text in square brackets in the pages (now only the 23 May date) is a deliberate placeholder. Leave it visible as normal text until it is confirmed.
+
+The hosts and their titles match the HubSpot invite email (v1.4, 1 Dec 2026). Change both together, so the email never promises a host the page does not show. There are no host bios: none were supplied, so the cards show name, title and company only.
