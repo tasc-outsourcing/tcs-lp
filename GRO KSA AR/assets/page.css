@@ -60,3 +60,18 @@ body.lp{margin:0}
   .gro-portal-logos{flex-wrap:wrap}
   .lp-header .lp-btn{padding-inline:var(--spacing-lg)}
 }
+
+/* iPhone rendering (30 Nov 2026, as on the Saudization webinar page). The design system's glows use
+   filter: blur() at 135px to 260px, and its glass cards backdrop-filter: blur(140px). iPhone browsers
+   (Safari, and Chrome for iOS, which uses the same WebKit engine) repaint filter: blur() on the CPU for
+   every tile the glow touches, with large short-lived buffers each time, and every glow here is wider
+   than a phone screen. A backdrop-filter layer is only as big as its card, but each card needs one.
+   On the webinar page these effects made an iPhone draw slowly, show white areas and reset while
+   scrolling; the same fix worked there.
+   They switch the large blurs off and redraw each glow as a soft radial fade of the same gradient,
+   which needs no filter. tests/styles.test.js keeps it that way. They use the same selectors as
+   bundle.css so they win the cascade. .lp-info--dark and .lp-kpi are not on this page, but they carry
+   the same 140px blur, so adding one later cannot bring it back. */
+.lp-glow,.lp-glow--soft,.lp-glow--dark{filter:none}
+.lp-glow::before{inset:-25%;opacity:.5;clip-path:none;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
+.lp-card,.lp-info--dark,.lp-kpi{-webkit-backdrop-filter:none;backdrop-filter:none}
