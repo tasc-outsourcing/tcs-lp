@@ -24,7 +24,7 @@ The no-slash paths redirect to the slash versions (`vercel.json`). Both pages ar
 | `assets/page.css` | The few layout rules the approved design needs, using design system tokens only |
 | `assets/tokens.css`, `assets/bundle.css` | Copies of the repo's design system, frozen for this page |
 | `assets/hero-presenter.jpg`, `assets/agenda-tablet.jpg`, `assets/riyadh-skyline.jpg` | Section photos |
-| `assets/host-albatul.jpg`, `assets/host-fawaz.jpg`, `assets/host-khaled.jpg` | Host photos, 200x200, cropped from the supplied host photos (the same crops as the HubSpot invite email) |
+| `assets/host-albatul.jpg`, `assets/host-fawaz.jpg`, `assets/host-khaled.jpg` | Host photos, 200x200, cropped from the supplied host photos (the same crops and source files as the HubSpot invite email). Albatul's and Fawaz's event backdrops are softened so no logo lettering shows (approved 1 Dec 2026); Khaled's photo is as supplied. Saved with Pillow: Lanczos resize to 200x200, JPEG quality 85, optimised, progressive |
 | `assets/tcs-logo.png`, `assets/tcs-logo-white.png` | Supplied TCS logos (never redraw them) |
 | `assets/share-1200x630.jpg` | Open Graph and Twitter share image, 1200x630 |
 | `assets/saudization-webinar-2027.ics` | "Add to calendar" file: 15 Dec 2026, 08:00 to 09:00 UTC |
