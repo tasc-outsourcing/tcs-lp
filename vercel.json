@@ -95,6 +95,10 @@
       "destination": "/ar/book-keeping-ksa/index.html"
     },
     {
+      "source": "/ksa-gro-services/",
+      "destination": "/ksa-gro-services/index.html"
+    },
+    {
       "source": "/ar/gro-ksa/",
       "destination": "/ar/gro-ksa/index.html"
     },
@@ -165,6 +169,11 @@
     {
       "source": "/ar/book-keeping-ksa",
       "destination": "/ar/book-keeping-ksa/",
+      "permanent": false
+    },
+    {
+      "source": "/ksa-gro-services",
+      "destination": "/ksa-gro-services/",
       "permanent": false
     },
     {
