@@ -65,7 +65,7 @@
     phoneInvalid: "Enter a mobile number with its country code, like +966 50 123 4567",
     business: "Choose the option that best describes your business",
     stage: "Choose where you are with e-invoicing",
-    notOpen: "Registration opens on 17 December. Please come back then."
+    notOpen: "Registration opens shortly. Please check back soon."
   };
 
   // ---------- Form contract (ids in index.html) ----------
