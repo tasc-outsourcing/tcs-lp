@@ -133,6 +133,14 @@
     {
       "source": "/saudization-webinar-2027/thank-you/",
       "destination": "/saudization-webinar-2027/thank-you/index.html"
+    },
+    {
+      "source": "/e-invoicing-webinar-2027/",
+      "destination": "/e-invoicing-webinar-2027/index.html"
+    },
+    {
+      "source": "/e-invoicing-webinar-2027/thank-you/",
+      "destination": "/e-invoicing-webinar-2027/thank-you/index.html"
     }
   ],
   "redirects": [
@@ -219,6 +227,16 @@
     {
       "source": "/saudization-webinar-2027/thank-you",
       "destination": "/saudization-webinar-2027/thank-you/",
+      "permanent": false
+    },
+    {
+      "source": "/e-invoicing-webinar-2027",
+      "destination": "/e-invoicing-webinar-2027/",
+      "permanent": false
+    },
+    {
+      "source": "/e-invoicing-webinar-2027/thank-you",
+      "destination": "/e-invoicing-webinar-2027/thank-you/",
       "permanent": false
     }
   ]

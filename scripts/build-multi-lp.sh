@@ -92,4 +92,10 @@ cp -R "$ROOT_DIR/Saudization Webinar 2027/." "$DIST_DIR/saudization-webinar-2027
 # The page README and unit tests stay in the repo; they are not served.
 rm -rf "$DIST_DIR/saudization-webinar-2027/README.md" "$DIST_DIR/saudization-webinar-2027/tests"
 
+echo "Copying e-invoicing-webinar-2027 (webinar LP and thank-you page)..."
+mkdir -p "$DIST_DIR/e-invoicing-webinar-2027"
+cp -R "$ROOT_DIR/E-invoicing Webinar 2027/." "$DIST_DIR/e-invoicing-webinar-2027/"
+# The page README and tests stay in the repo; they are not served.
+rm -rf "$DIST_DIR/e-invoicing-webinar-2027/README.md" "$DIST_DIR/e-invoicing-webinar-2027/tests"
+
 echo "Multi-LP build complete."
