@@ -27,7 +27,7 @@ The no-slash paths redirect to the slash versions (`vercel.json`). Both pages ar
 | `assets/tokens.css`, `assets/bundle.css` | Copies of the repo's design system, frozen for this page |
 | `assets/hero-saudi-team.jpg`, `assets/agenda-adviser.jpg`, `assets/band-tablet.jpg`, `assets/cta-documents.jpg` | Section photos from the TASC Website 2026 library, saved as JPG quality 82, at most 1400px wide. Hero: `Finder Output/Corporate Services/KSA Business Setup Cost Calculator` hero, mirrored so the Saudi colleagues sit on the right. Agenda: `library-crops/portrait/banking-finance/compliance-officer-with-a-document-at-a-quiet-desk-riyadh-e493-0` (AI-generated library image). Band: Banking Assistance in KSA hero. CTA: Tax & Accounting in KSA hero |
 | `assets/tcs-logo.png`, `assets/tcs-logo-white.png` | Supplied TCS logos (never redraw them) |
-| `assets/share-1200x630.jpg` | Open Graph and Twitter share image, 1200x630, from the ads session's v1.2 board (TASC design system version) (`05_Ads and social/web-and-event/`), saved as JPG quality 88. Awaiting Damian's approval. LinkedIn and Meta cache share images, so re-scrape the URL in their post inspectors after a change |
+| `assets/share-1200x630.jpg` | Open Graph and Twitter share image, 1200x630, from the ads session's v1.3 board (TASC design system version) (`05_Ads and social/web-and-event/`), saved as JPG quality 88. Awaiting Damian's approval. LinkedIn and Meta cache share images, so re-scrape the URL in their post inspectors after a change |
 | `assets/e-invoicing-webinar-2027.ics` | "Add to calendar" file: 13 Jan 2027, 08:00 to 09:00 UTC |
 | `tests/page.test.js` | Unit tests for `page.js` |
 | `tests/styles.test.js` | Checks that `page.css` switches off the design system's large blurs (see "iPhone rendering") |
@@ -85,7 +85,7 @@ node "E-invoicing Webinar 2027/tests/launch-check.js"
 3. Confirm `REGISTRATIONCF16` is still the Campaign reference field in the clone, and that the country and employee option IDs match the clone's form source. Check the time zone list too.
 4. Copy the 13 Source Tracker IDs into `TRACKERS` and `DEFAULT_TRACKER` in `page.js`.
 5. Swap the host placeholders for the confirmed names, titles and photos.
-6. Confirm the share image is approved (v1.2 is in place).
+6. Confirm the share image is approved (v1.3 is in place).
 7. Confirm the thank-you page's secondary link (`/book-keeping-ksa/` with UTMs) is the accounting and bookkeeping page you want.
 8. Add the page to the root `index.html` directory once it is live.
 
