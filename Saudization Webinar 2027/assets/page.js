@@ -52,15 +52,26 @@
     EMAIL: "Enter your work email",
     EMAIL_INVALID: "Enter a valid email address, like name@company.com",
     REGISTRATIONCF8: "Enter your company name",
+    REGISTRATIONCF7: "Enter your mobile number",
+    PHONE_INVALID: "Enter a mobile number with its country code, like +966 50 123 4567",
     REGISTRATIONCF14: "Choose what would help you most"
   };
 
   // ---------- Form contract (ids in index.html) ----------
-  var REQUIRED_FIELDS = ["NAME", "REGISTRATIONCF1", "EMAIL", "REGISTRATIONCF8", "REGISTRATIONCF14"]; // page order
-  var FIELD_IDS = { NAME: "f-first", REGISTRATIONCF1: "f-last", EMAIL: "f-email", REGISTRATIONCF8: "f-company", REGISTRATIONCF14: "f-help" };
-  var TEXT_FIELD_IDS = ["f-first", "f-last", "f-email", "f-company", "f-job"];
+  // REGISTRATIONCF7 is Zoho's "Phone" field, shown on the page as "Mobile number".
+  var REQUIRED_FIELDS = ["NAME", "REGISTRATIONCF1", "EMAIL", "REGISTRATIONCF8", "REGISTRATIONCF7", "REGISTRATIONCF14"]; // page order
+  var FIELD_IDS = {
+    NAME: "f-first", REGISTRATIONCF1: "f-last", EMAIL: "f-email", REGISTRATIONCF8: "f-company",
+    REGISTRATIONCF7: "f-phone", REGISTRATIONCF14: "f-help"
+  };
+  var TEXT_FIELD_IDS = ["f-first", "f-last", "f-email", "f-company", "f-job", "f-phone"];
   // No spaces and no angle brackets, so a pasted "<name@company.com>" is caught here (Zoho's own check rejects it too).
   var EMAIL_PATTERN = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
+  // Digits with optional +, spaces, dots, dashes and brackets; 8 to 15 digits in all (E.164 allows 15).
+  // The same rule as the e-invoicing webinar page.
+  var PHONE_CHARS = /^\+?[\d\s().-]+$/;
+  var PHONE_MIN_DIGITS = 8;
+  var PHONE_MAX_DIGITS = 15;
   var UTM_STORAGE_KEY = "tcsWebinarUtm";
   var CONVERTED_STORAGE_KEY = "tcsWebinarConverted";
   var SUBMIT_FALLBACK_MS = 2000;
@@ -359,6 +370,12 @@
     return FALLBACK_TIMEZONE;
   }
 
+  function isValidPhone(value) {
+    if (typeof value !== "string" || !PHONE_CHARS.test(value)) return false;
+    var digits = value.replace(/\D/g, "").length;
+    return digits >= PHONE_MIN_DIGITS && digits <= PHONE_MAX_DIGITS;
+  }
+
   function validateForm(values) {
     var v = values || {};
     var errors = {};
@@ -366,6 +383,7 @@
       var value = v[name] === null || v[name] === undefined ? "" : String(v[name]).trim();
       if (!value) errors[name] = MESSAGES[name];
       else if (name === "EMAIL" && !EMAIL_PATTERN.test(value)) errors[name] = MESSAGES.EMAIL_INVALID;
+      else if (name === "REGISTRATIONCF7" && !isValidPhone(value)) errors[name] = MESSAGES.PHONE_INVALID;
     });
     return errors;
   }
@@ -607,12 +625,15 @@
     ZOHO_RETURN_URL: ZOHO_RETURN_URL,
     THANK_YOU_URL: THANK_YOU_URL,
     MESSAGES: MESSAGES,
+    REQUIRED_FIELDS: REQUIRED_FIELDS,
+    FIELD_IDS: FIELD_IDS,
     ZOHO_TIMEZONES: ZOHO_TIMEZONES,
     TZ_ALIASES: TZ_ALIASES,
     normalise: normalise,
     resolveTracker: resolveTracker,
     captureUtms: captureUtms,
     resolveTimezone: resolveTimezone,
+    isValidPhone: isValidPhone,
     validateForm: validateForm,
     initForm: initForm,
     initThankYou: initThankYou

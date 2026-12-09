@@ -43,6 +43,7 @@ body.lp{margin:0}
 /* Form: paired fields in two columns; full-width rows use .lp-form__full. */
 .wb-form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-xl) var(--spacing-lg)}
 .wb-consent{margin-top:var(--spacing-lg);font-size:12px;line-height:16px;color:var(--text-secondary)}
+.wb-hint{font-size:12px;line-height:16px;color:var(--text-secondary)}
 
 /* ---------- What changes in 2027 ---------- */
 .wb-date-card{background:var(--bg-surface-secondary);border:0;border-top:var(--spacing-xs) solid var(--border-brand);-webkit-backdrop-filter:none;backdrop-filter:none}
