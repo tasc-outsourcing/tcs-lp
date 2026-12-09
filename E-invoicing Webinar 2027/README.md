@@ -26,6 +26,7 @@ The no-slash paths redirect to the slash versions (`vercel.json`). Both pages ar
 | `assets/page.css` | The few layout rules the page needs, using design system tokens only |
 | `assets/tokens.css`, `assets/bundle.css` | Copies of the repo's design system, frozen for this page |
 | `assets/tcs-logo.png`, `assets/tcs-logo-white.png` | Supplied TCS logos (never redraw them) |
+| `assets/share-1200x630.jpg` | Open Graph and Twitter share image, 1200x630, from the ads session's v1.0 board (`05_Ads and social/web-and-event/`), saved as JPG quality 85. Awaiting Damian's approval. LinkedIn and Meta cache share images, so re-scrape the URL in their post inspectors after a change |
 | `assets/e-invoicing-webinar-2027.ics` | "Add to calendar" file: 13 Jan 2027, 08:00 to 09:00 UTC |
 | `tests/page.test.js` | Unit tests for `page.js` |
 | `tests/styles.test.js` | Checks that `page.css` switches off the design system's large blurs (see "iPhone rendering") |
@@ -83,7 +84,7 @@ node "E-invoicing Webinar 2027/tests/launch-check.js"
 3. Confirm `REGISTRATIONCF16` is still the Campaign reference field in the clone, and that the country and employee option IDs match the clone's form source. Check the time zone list too.
 4. Copy the 13 Source Tracker IDs into `TRACKERS` and `DEFAULT_TRACKER` in `page.js`.
 5. Swap the host placeholders for the confirmed names, titles and photos.
-6. Add the share image (ads session) and its `og:image` and `twitter:image` tags.
+6. Confirm the share image is approved (v1.0 is in place).
 7. Confirm the thank-you page's secondary link (`/book-keeping-ksa/` with UTMs) is the accounting and bookkeeping page you want.
 8. Add the page to the root `index.html` directory once it is live.
 
