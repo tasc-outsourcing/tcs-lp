@@ -28,7 +28,7 @@ body.lp{margin:0}
 /* ---------- Hero: photo (TCS team meeting) under the dark gradient, as on the Saudization page ---------- */
 .wb-hero{padding:var(--space-80) max(var(--space-24),calc((100% - var(--container)) / 2));align-items:start}
 .wb-hero>*{min-width:0}
-.wb-hero .lp-hero__bg img{object-position:70% 35%}
+.wb-hero .lp-hero__bg img{object-position:50% 15%}
 @supports (background:color-mix(in srgb,red 50%,transparent)){
   /* Darker on the left behind the copy, lighter on the right behind the form. */
   .wb-hero .lp-hero__bg::after{opacity:1;background:linear-gradient(90deg,color-mix(in srgb,var(--bg-dark-top) 95%,transparent) 0%,color-mix(in srgb,var(--bg-surface-dark) 84%,transparent) 50%,color-mix(in srgb,var(--bg-surface-dark) 40%,transparent) 100%)}
@@ -112,6 +112,7 @@ body.lp{margin:0}
 @media (max-width:1100px){
   .wb-hero{grid-template-columns:minmax(0,1fr);padding:var(--space-56) var(--space-24)}
   .wb-hero .lp-hero__title{font-size:36px;line-height:44px}
+  .wb-hero .lp-hero__bg img{object-position:42% 10%}
   @supports (background:color-mix(in srgb,red 50%,transparent)){
     /* The form drops under the copy, so the photo darkens evenly. */
     .wb-hero .lp-hero__bg::after{background:linear-gradient(180deg,color-mix(in srgb,var(--bg-dark-top) 94%,transparent) 0%,color-mix(in srgb,var(--bg-surface-dark) 84%,transparent) 100%)}
