@@ -70,7 +70,7 @@ The no-slash paths redirect to the slash versions (`vercel.json`). Both pages ar
 
 ## Launch guard
 
-While anything in the form still starts with `TODO` (a field name, a hidden value or an option value), or any tracker ID in `page.js` is empty, a valid submit does not post. The page shows "Registration opens on 17 December. Please come back then." below the button instead, and no conversion fires. This stops a half-configured page from creating broken Zoho registrations or counting fake conversions.
+While anything in the form still starts with `TODO` (a field name, a hidden value or an option value), or any tracker ID in `page.js` is empty, a valid submit does not post. The page shows "Registration opens shortly. Please check back soon." below the button instead, and no conversion fires. This stops a half-configured page from creating broken Zoho registrations or counting fake conversions.
 
 ## Before go-live
 
