@@ -41,10 +41,25 @@ All asset URLs in the HTML are absolute (`/saudization-webinar-2027/assets/...`)
 
 - `POST` to `https://webinar.zoho.com/meeting/WebForm`, `accept-charset="UTF-8"`, a normal full-page post.
 - Hidden fields: `xnQsjsdp`, `zc_gad`, `xmIwtLD`, `actionType`, `returnURL`, `sysId`, `isEmbedForm`, `sourcetrackingId`, `timezone`. The two long tokens (`xnQsjsdp`, `xmIwtLD`) come as a pair from a Zoho form snippet. If you ever replace them, replace both from the same snippet.
+- Fields, in page order:
+
+| Label | Zoho field | Required |
+|---|---|---|
+| First name | `NAME` | Yes |
+| Last name | `REGISTRATIONCF1` | Yes |
+| Work email | `EMAIL` | Yes, format checked |
+| Company | `REGISTRATIONCF8` | Yes |
+| Job title | `REGISTRATIONCF9` | No |
+| Mobile number | `REGISTRATIONCF7` | Yes, format checked |
+| Employees | `REGISTRATIONCF13` | No |
+| Country | `REGISTRATIONCF4` | No |
+| What would help you most in 2027? | `REGISTRATIONCF14` | Yes |
+
+- Mobile number posts as `REGISTRATIONCF7`, Zoho's predefined "Phone" field. It was added to this webinar's Zoho registration form on 9 Dec 2026, so earlier registrants have no phone number. The page accepts 8 to 15 digits with an optional leading `+`, spaces, dots, dashes and brackets (the same rule as the e-invoicing webinar page). Zoho passes it to HubSpot through the field mapping in Zoho Webinar > this webinar > Integration.
 - Select values are Zoho option IDs, not label text.
 - Country shows a short list plus "Other country", which reveals Zoho's full list. Only one `REGISTRATIONCF4` select is enabled when the form posts.
 - `timezone` is the visitor's IANA zone when it is in Zoho's list (legacy names such as `Asia/Calcutta` are mapped to Zoho's `Asia/Kolkata`), otherwise `Asia/Riyadh`.
-- Required fields and the email format are checked in the page, with inline messages. The message text sits in `MESSAGES` in `page.js`, so the Arabic page can swap it.
+- Required fields, the email format and the mobile number are checked in the page, with inline messages. The message text sits in `MESSAGES` in `page.js`, so the Arabic page can swap it. `tests/page.test.js` also reads `index.html` and fails if the fields marked `required` there differ from `REQUIRED_FIELDS` in `page.js`.
 
 ## UTM scheme and ad URLs
 

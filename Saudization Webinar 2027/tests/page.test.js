@@ -4,6 +4,8 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const page = require("../assets/page.js");
 
 // The seven Zoho Source Tracker IDs from the build brief, section 5.
@@ -22,6 +24,7 @@ const VALID = {
   REGISTRATIONCF1: "Osei",
   EMAIL: "name@company.com",
   REGISTRATIONCF8: "Company",
+  REGISTRATIONCF7: "+966 50 123 4567",
   REGISTRATIONCF14: "5800854000000012115"
 };
 
@@ -128,6 +131,7 @@ function buildDom(options) {
   field("f-email", "EMAIL", true);
   field("f-company", "REGISTRATIONCF8", true);
   field("f-job", "REGISTRATIONCF9", false);
+  field("f-phone", "REGISTRATIONCF7", true);
   field("f-employees", "REGISTRATIONCF13", false);
   field("f-country", "REGISTRATIONCF4", false);
   const fullWrap = makeElement(doc, "country-full-field", { hidden: true }, {});
@@ -170,7 +174,7 @@ function formData(form) {
 }
 
 function fill(dom, values) {
-  const ids = { NAME: "f-first", REGISTRATIONCF1: "f-last", EMAIL: "f-email", REGISTRATIONCF8: "f-company", REGISTRATIONCF14: "f-help" };
+  const ids = { NAME: "f-first", REGISTRATIONCF1: "f-last", EMAIL: "f-email", REGISTRATIONCF8: "f-company", REGISTRATIONCF7: "f-phone", REGISTRATIONCF14: "f-help" };
   Object.keys(values).forEach((name) => { dom.el(ids[name]).value = values[name]; });
 }
 
@@ -359,18 +363,51 @@ test("MESSAGES carry the agreed wording", () => {
     EMAIL: "Enter your work email",
     EMAIL_INVALID: "Enter a valid email address, like name@company.com",
     REGISTRATIONCF8: "Enter your company name",
+    REGISTRATIONCF7: "Enter your mobile number",
+    PHONE_INVALID: "Enter a mobile number with its country code, like +966 50 123 4567",
     REGISTRATIONCF14: "Choose what would help you most"
   });
 });
 
-test("validateForm({}) returns exactly the five required fields", () => {
+test("messages follow the copy rules: no exclamation marks or em dashes", () => {
+  Object.values(page.MESSAGES).forEach((m) => assert.ok(!/[!—]/.test(m), m));
+});
+
+test("the required fields are the six agreed ones, in page order, with mobile number after company", () => {
+  assert.deepEqual(page.REQUIRED_FIELDS, ["NAME", "REGISTRATIONCF1", "EMAIL", "REGISTRATIONCF8", "REGISTRATIONCF7", "REGISTRATIONCF14"]);
+  assert.equal(page.FIELD_IDS.REGISTRATIONCF7, "f-phone");
+});
+
+test("validateForm({}) returns exactly the six required fields", () => {
   assert.deepEqual(page.validateForm({}), {
     NAME: page.MESSAGES.NAME,
     REGISTRATIONCF1: page.MESSAGES.REGISTRATIONCF1,
     EMAIL: page.MESSAGES.EMAIL,
     REGISTRATIONCF8: page.MESSAGES.REGISTRATIONCF8,
+    REGISTRATIONCF7: page.MESSAGES.REGISTRATIONCF7,
     REGISTRATIONCF14: page.MESSAGES.REGISTRATIONCF14
   });
+});
+
+test("validateForm without a mobile number flags only the mobile number", () => {
+  const noPhone = Object.assign({}, VALID);
+  delete noPhone.REGISTRATIONCF7;
+  assert.deepEqual(page.validateForm(noPhone), { REGISTRATIONCF7: page.MESSAGES.REGISTRATIONCF7 });
+  assert.deepEqual(page.validateForm(Object.assign({}, VALID, { REGISTRATIONCF7: "   " })), { REGISTRATIONCF7: page.MESSAGES.REGISTRATIONCF7 });
+});
+
+test("isValidPhone accepts common mobile formats and rejects text, short or long numbers", () => {
+  ["+966 50 123 4567", "0501234567", "+971-50-123-4567", "(050) 123 4567", "+44 7700 900123", "+966.50.123.4567", "12345678"]
+    .forEach((p) => assert.ok(page.isValidPhone(p), p));
+  ["12345", "1234567", "call me", "+966 50 abc 4567", "1".repeat(16), "+", "++966501234567", "966+501234567", "", null, undefined, 501234567]
+    .forEach((p) => assert.ok(!page.isValidPhone(p), String(p)));
+});
+
+test("validateForm flags a malformed mobile number under REGISTRATIONCF7", () => {
+  ["12345", "call me", "+966 50 abc 4567"].forEach((p) => {
+    assert.deepEqual(page.validateForm(Object.assign({}, VALID, { REGISTRATIONCF7: p })), { REGISTRATIONCF7: page.MESSAGES.PHONE_INVALID }, p);
+  });
+  assert.deepEqual(page.validateForm(Object.assign({}, VALID, { REGISTRATIONCF7: "  +966 50 123 4567  " })), {});
 });
 
 test("validateForm flags a malformed email under EMAIL", () => {
@@ -392,9 +429,10 @@ test("validateForm accepts a full valid set", () => {
 });
 
 test("validateForm treats whitespace-only values as empty", () => {
-  const blank = { NAME: "  ", REGISTRATIONCF1: "\t", EMAIL: " ", REGISTRATIONCF8: "\n", REGISTRATIONCF14: " " };
-  assert.deepEqual(Object.keys(page.validateForm(blank)).sort(), Object.keys(page.MESSAGES).filter((k) => k !== "EMAIL_INVALID").sort());
+  const blank = { NAME: "  ", REGISTRATIONCF1: "\t", EMAIL: " ", REGISTRATIONCF8: "\n", REGISTRATIONCF7: " ", REGISTRATIONCF14: " " };
+  assert.deepEqual(Object.keys(page.validateForm(blank)).sort(), Object.keys(page.MESSAGES).filter((k) => k !== "EMAIL_INVALID" && k !== "PHONE_INVALID").sort());
   assert.equal(page.validateForm(blank).EMAIL, page.MESSAGES.EMAIL);
+  assert.equal(page.validateForm(blank).REGISTRATIONCF7, page.MESSAGES.REGISTRATIONCF7);
 });
 
 // ---------- Settings ----------
@@ -477,7 +515,7 @@ test("an invalid submit shows inline errors, focuses the first invalid field and
   const event = dom.form.dispatch("submit");
 
   assert.equal(event.defaultPrevented, true);
-  [["f-first", "NAME"], ["f-last", "REGISTRATIONCF1"], ["f-email", "EMAIL"], ["f-company", "REGISTRATIONCF8"], ["f-help", "REGISTRATIONCF14"]]
+  [["f-first", "NAME"], ["f-last", "REGISTRATIONCF1"], ["f-email", "EMAIL"], ["f-company", "REGISTRATIONCF8"], ["f-phone", "REGISTRATIONCF7"], ["f-help", "REGISTRATIONCF14"]]
     .forEach(([id, name]) => {
       const control = dom.el(id);
       assert.ok(control.parent.classList.contains("lp-field--error"), id);
@@ -501,6 +539,39 @@ test("a malformed email focuses the email field with the format message", () => 
   assert.equal(dom.el("f-email-error").textContent, page.MESSAGES.EMAIL_INVALID);
   assert.ok(!dom.el("f-first").parent.classList.contains("lp-field--error"));
   assert.equal(dom.el("f-first").getAttribute("aria-invalid"), null);
+});
+
+test("a missing or malformed mobile number blocks the post and focuses the mobile field", () => {
+  [["", page.MESSAGES.REGISTRATIONCF7], ["12345", page.MESSAGES.PHONE_INVALID], ["call me", page.MESSAGES.PHONE_INVALID]].forEach(([phone, message]) => {
+    const dom = buildDom();
+    const win = buildWin();
+    page.initForm(dom.doc, win);
+    fill(dom, Object.assign({}, VALID, { REGISTRATIONCF7: phone }));
+    const event = dom.form.dispatch("submit");
+    assert.equal(event.defaultPrevented, true, phone);
+    assert.equal(dom.doc.activeElement, dom.el("f-phone"), phone);
+    assert.equal(dom.el("f-phone-error").textContent, message, phone);
+    assert.equal(dom.el("f-phone-error").hidden, false, phone);
+    assert.equal(dom.el("f-phone").getAttribute("aria-invalid"), "true", phone);
+    assert.ok(!dom.el("f-company").parent.classList.contains("lp-field--error"), phone);
+    assert.equal(dom.form.submitCount, 0, phone);
+    assert.equal(registrationPushes(win).length, 0, phone);
+    win.runTimers();
+    assert.equal(dom.form.submitCount, 0, phone);
+  });
+});
+
+test("a mobile number error clears on input", () => {
+  const dom = buildDom();
+  page.initForm(dom.doc, buildWin());
+  fill(dom, Object.assign({}, VALID, { REGISTRATIONCF7: "123" }));
+  dom.form.dispatch("submit");
+  assert.ok(dom.el("f-phone").parent.classList.contains("lp-field--error"));
+  dom.el("f-phone").value = "+966 50 123 4567";
+  dom.el("f-phone").dispatch("input");
+  assert.ok(!dom.el("f-phone").parent.classList.contains("lp-field--error"));
+  assert.equal(dom.el("f-phone").getAttribute("aria-invalid"), null);
+  assert.equal(dom.el("f-phone-error").hidden, true);
 });
 
 test("when focus moves to the first invalid field, the live region stays quiet", () => {
@@ -672,7 +743,7 @@ test("a valid submit re-sets the tracker and time zone and trims text fields", (
   page.initForm(dom.doc, win);
   dom.el("sourcetrackingId").value = ""; // for example, cleared by the browser's form restore
   dom.el("zoho-timezone").value = "";
-  fill(dom, Object.assign({}, VALID, { NAME: "  Kofi ", EMAIL: " name@company.com " }));
+  fill(dom, Object.assign({}, VALID, { NAME: "  Kofi ", EMAIL: " name@company.com ", REGISTRATIONCF7: " +966 50 123 4567 " }));
   dom.el("f-job").value = " HR Director ";
   dom.form.dispatch("submit");
   assert.equal(dom.el("sourcetrackingId").value, BRIEF_IDS.smartlead);
@@ -680,6 +751,7 @@ test("a valid submit re-sets the tracker and time zone and trims text fields", (
   assert.equal(dom.el("f-first").value, "Kofi");
   assert.equal(dom.el("f-email").value, "name@company.com");
   assert.equal(dom.el("f-job").value, "HR Director");
+  assert.equal(dom.el("f-phone").value, "+966 50 123 4567");
   assert.equal(registrationPushes(win)[0].webinar_tracker, "smartlead");
 });
 
@@ -740,4 +812,57 @@ test("initThankYou survives a throwing storage and creates dataLayer", () => {
   page.initThankYou(buildDom({ page: "thank-you" }).doc, win, { conversionOn: "thank-you" });
   assert.deepEqual(win.dataLayer.map((e) => e.event), ["webinar_thank_you_view", "webinar_registration"]);
   assert.equal(registrationPushes(win)[0].webinar_tracker, "lp-direct");
+});
+
+// ---------- index.html form contract ----------
+// The tests above use a stand-in form. These read the real index.html, so the script's field
+// list and the page's markup cannot drift apart (for example, a required field with no error span).
+
+const formHtml = (() => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const m = html.match(/<form\b[^>]*\bid="form"[^>]*>([\s\S]*?)<\/form>/);
+  assert.ok(m, 'no <form id="form"> in index.html');
+  return m[1];
+})();
+
+function attrsOf(tag) {
+  const attrs = {};
+  const body = tag.replace(/^<\w+/, "").replace(/\/?>$/, "");
+  for (const m of body.matchAll(/([\w-]+)(?:="([^"]*)")?/g)) attrs[m[1]] = m[2] === undefined ? "" : m[2];
+  return attrs;
+}
+
+const formControls = [...formHtml.matchAll(/<(input|select|textarea)\b[^>]*>/g)].map((m) => Object.assign({ tag: m[1] }, attrsOf(m[0])));
+
+test("index.html marks exactly the script's required fields as required", () => {
+  const required = formControls.filter((c) => "required" in c).map((c) => c.name);
+  assert.deepEqual(required, page.REQUIRED_FIELDS);
+});
+
+test("every required field in index.html has its id, a starred label and a hidden error span it points to", () => {
+  page.REQUIRED_FIELDS.forEach((name) => {
+    const id = page.FIELD_IDS[name];
+    const controls = formControls.filter((c) => c.name === name);
+    assert.equal(controls.length, 1, name + " appears once");
+    assert.equal(controls[0].id, id, name);
+    assert.ok((controls[0]["aria-describedby"] || "").split(/\s+/).includes(id + "-error"), name + " aria-describedby");
+    assert.match(formHtml, new RegExp('<label class="lp-label" for="' + id + '">[^<]+<span class="lp-req">\\*</span></label>'), name + " label");
+    assert.match(formHtml, new RegExp('<span class="lp-error" id="' + id + '-error" hidden></span>'), name + " error span");
+  });
+});
+
+test("the mobile number field posts as Zoho's phone field and suits phone keyboards and autofill", () => {
+  const phone = formControls.find((c) => c.id === "f-phone");
+  assert.ok(phone, "no #f-phone");
+  assert.equal(phone.tag, "input");
+  assert.equal(phone.name, "REGISTRATIONCF7");
+  assert.equal(phone.type, "tel");
+  assert.equal(phone.autocomplete, "tel");
+  assert.equal(phone.inputmode, "tel");
+  assert.equal(phone.maxlength, "30");
+  assert.ok("required" in phone);
+  assert.deepEqual(phone["aria-describedby"].split(/\s+/), ["f-phone-hint", "f-phone-error"]);
+  assert.match(formHtml, /<label class="lp-label" for="f-phone">Mobile number<span class="lp-req">\*<\/span><\/label>/);
+  assert.match(formHtml, /<span class="wb-hint" id="f-phone-hint">[^<]+<\/span>/);
+  assert.ok(page.isValidPhone(phone.placeholder), "the placeholder example passes the page's own check");
 });
