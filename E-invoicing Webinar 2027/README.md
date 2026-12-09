@@ -25,6 +25,7 @@ The no-slash paths redirect to the slash versions (`vercel.json`). Both pages ar
 | `assets/page.js` | Tracker config, UTM capture, campaign reference, time zone, validation, launch guard and the conversion push for both pages. Exports its pure functions for the Node tests |
 | `assets/page.css` | The few layout rules the page needs, using design system tokens only |
 | `assets/tokens.css`, `assets/bundle.css` | Copies of the repo's design system, frozen for this page |
+| `assets/hero-team.jpg`, `assets/agenda-review.jpg`, `assets/band-tablet.jpg`, `assets/cta-documents.jpg` | Section photos from the TASC Website 2026 library (`Image Production/Finder Output/Corporate Services`: Corporate Services hero, Tax & Accounting in KSA section and hero, Banking Assistance in KSA hero), saved as JPG quality 82, at most 1400px wide |
 | `assets/tcs-logo.png`, `assets/tcs-logo-white.png` | Supplied TCS logos (never redraw them) |
 | `assets/share-1200x630.jpg` | Open Graph and Twitter share image, 1200x630, from the ads session's v1.1 board (TASC design system version) (`05_Ads and social/web-and-event/`), saved as JPG quality 85. Awaiting Damian's approval. LinkedIn and Meta cache share images, so re-scrape the URL in their post inspectors after a change |
 | `assets/e-invoicing-webinar-2027.ics` | "Add to calendar" file: 13 Jan 2027, 08:00 to 09:00 UTC |
