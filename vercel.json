@@ -99,6 +99,10 @@
       "destination": "/ksa-gro-services/index.html"
     },
     {
+      "source": "/uae-pro-services/",
+      "destination": "/uae-pro-services/index.html"
+    },
+    {
       "source": "/ar/gro-ksa/",
       "destination": "/ar/gro-ksa/index.html"
     },
@@ -182,6 +186,11 @@
     {
       "source": "/ksa-gro-services",
       "destination": "/ksa-gro-services/",
+      "permanent": false
+    },
+    {
+      "source": "/uae-pro-services",
+      "destination": "/uae-pro-services/",
       "permanent": false
     },
     {

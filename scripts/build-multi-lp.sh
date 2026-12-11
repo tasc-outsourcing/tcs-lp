@@ -72,6 +72,8 @@ cp -R "$ROOT_DIR/GRO KSA AR/." "$DIST_DIR/ar/gro-ksa/"
 rm -rf "$DIST_DIR/ar/gro-ksa/tests"
 mkdir -p "$DIST_DIR/ksa-gro-services"
 cp -R "$ROOT_DIR/GRO KSA EN/." "$DIST_DIR/ksa-gro-services/"
+mkdir -p "$DIST_DIR/uae-pro-services"
+cp -R "$ROOT_DIR/PRO UAE EN/." "$DIST_DIR/uae-pro-services/"
 mkdir -p "$DIST_DIR/everything-you-need-to-setup-your-business-in-saudi-arabia"
 cp -R "$ROOT_DIR/KSA Business Setup Guide/." "$DIST_DIR/everything-you-need-to-setup-your-business-in-saudi-arabia/"
 
