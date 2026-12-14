@@ -100,4 +100,9 @@ cp -R "$ROOT_DIR/E-invoicing Webinar 2027/." "$DIST_DIR/e-invoicing-webinar-2027
 # The page README and tests stay in the repo; they are not served.
 rm -rf "$DIST_DIR/e-invoicing-webinar-2027/README.md" "$DIST_DIR/e-invoicing-webinar-2027/tests"
 
+echo "Copying e-invoicing-readiness-check (campaign 045 LP and thank-you page)..."
+mkdir -p "$DIST_DIR/e-invoicing-readiness-check"
+cp -R "$ROOT_DIR/E-invoicing Readiness Check/." "$DIST_DIR/e-invoicing-readiness-check/"
+rm -rf "$DIST_DIR/e-invoicing-readiness-check/README.md"
+
 echo "Multi-LP build complete."
