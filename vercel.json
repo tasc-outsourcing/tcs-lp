@@ -145,6 +145,14 @@
     {
       "source": "/e-invoicing-webinar-2027/thank-you/",
       "destination": "/e-invoicing-webinar-2027/thank-you/index.html"
+    },
+    {
+      "source": "/e-invoicing-readiness-check/",
+      "destination": "/e-invoicing-readiness-check/index.html"
+    },
+    {
+      "source": "/e-invoicing-readiness-check/thank-you/",
+      "destination": "/e-invoicing-readiness-check/thank-you/index.html"
     }
   ],
   "redirects": [
@@ -246,6 +254,16 @@
     {
       "source": "/e-invoicing-webinar-2027/thank-you",
       "destination": "/e-invoicing-webinar-2027/thank-you/",
+      "permanent": false
+    },
+    {
+      "source": "/e-invoicing-readiness-check",
+      "destination": "/e-invoicing-readiness-check/",
+      "permanent": false
+    },
+    {
+      "source": "/e-invoicing-readiness-check/thank-you",
+      "destination": "/e-invoicing-readiness-check/thank-you/",
       "permanent": false
     }
   ]

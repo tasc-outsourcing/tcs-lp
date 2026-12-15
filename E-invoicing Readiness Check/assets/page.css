@@ -1,0 +1,159 @@
+/* E-invoicing readiness check landing page (campaign 045): small additions to the design system.
+   Follows the e-invoicing webinar page's page.css (header, photo hero, fact cards, FAQ, iPhone rules) and the
+   GRO English page's HubSpot form rules. Every colour, space and radius reads a token from tokens.css.
+   Type sizes are steps of the design system scale. No new colours. Shared with the thank-you page. */
+
+body.lp{margin:0}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Sentence case: the design system capitalises every word on buttons; keep the label as written. */
+.lp .lp-btn{text-transform:none}
+
+/* Highlighted phrase in titles on light sections: brand teal. Dark sections keep the design-system gradient (.lp-hl). */
+.rc-accent{color:var(--text-brand)}
+
+/* ---------- Header: aligned to the 1140px content width ---------- */
+.rc-header{border-bottom:1px solid var(--border-hairline);padding-inline:max(var(--space-24),calc((100% - var(--container)) / 2))}
+.rc-header .lp-header__logo img{height:44px}
+.rc-header__meta{font-family:var(--font-heading);font-weight:500;font-size:12px;line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary);white-space:nowrap}
+
+/* ---------- Hero: photo under the dark gradient, as on the webinar page ---------- */
+.rc-hero{padding:var(--space-80) max(var(--space-24),calc((100% - var(--container)) / 2));align-items:start}
+.rc-hero>*{min-width:0}
+.rc-hero .lp-hero__bg img{object-position:30% 25%}
+@supports (background:color-mix(in srgb,red 50%,transparent)){
+  /* Darker on the left behind the copy, lighter on the right behind the form. */
+  .rc-hero .lp-hero__bg::after{opacity:1;background:linear-gradient(90deg,color-mix(in srgb,var(--bg-dark-top) 95%,transparent) 0%,color-mix(in srgb,var(--bg-dark-top) 86%,transparent) 50%,color-mix(in srgb,var(--bg-surface-dark) 50%,transparent) 100%)}
+}
+/* The ads' solid yellow pill above the headline ("Free e-invoicing readiness check"). */
+.rc-pill{display:inline-flex;align-items:center;padding:var(--spacing-sm) var(--spacing-lg);border-radius:var(--radius-sm);background:var(--bg-brand-secondary);color:var(--text-on-yellow);font-family:var(--font-heading);font-weight:700;font-size:14px;line-height:20px}
+.rc-hero .lp-hero__title{margin-top:var(--space-24);font-size:48px;line-height:58px}
+.rc-hero .lp-hero__text{max-width:600px;margin-top:var(--space-24);font-size:18px;line-height:28px}
+
+/* Four fact cards (InfoCard), two by two. The deadline card is yellow, as on the ads. */
+.rc-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-xl);margin-top:var(--space-32);max-width:600px}
+.rc-fact{align-items:flex-start;gap:var(--spacing-sm);padding:var(--spacing-xl) var(--space-20);text-align:start;border-color:var(--border-on-dark);border-color:color-mix(in srgb,var(--border-white) 18%,transparent);background:color-mix(in srgb,var(--bg-surface-dark) 45%,transparent)}
+.rc-fact .lp-info__label{text-transform:uppercase;color:var(--text-placeholder)}
+.rc-fact .lp-info__value{font-size:16px;line-height:24px}
+.rc-fact--date{background:var(--bg-brand-secondary);border-color:var(--bg-brand-secondary)}
+.rc-fact--date .lp-info__label,.rc-fact--date .lp-info__value{color:var(--text-on-yellow)}
+
+/* Form card and the lines under it. */
+.rc-form{border:1px solid var(--border-primary)}
+.rc-form-note{margin-top:var(--spacing-lg);font-size:12px;line-height:16px;color:var(--text-secondary);text-align:center}
+.rc-form-error{font-size:14px;line-height:20px;color:var(--input-text-critical)}
+.rc-form-error[hidden]{display:none}
+
+/* ---------- HubSpot form (raw HTML embed, css: ""), as on the GRO English page ----------
+   bundle.css styles the inputs, labels and button. These rules lay out the rows. */
+.lp-form .hs-form fieldset.form-columns-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--spacing-lg)}
+.lp-form .hs-form fieldset.form-columns-2:has(.hs_phone){grid-template-columns:1fr}
+.lp-form .hs-form fieldset[class]{max-width:none}
+.lp-form .hs-form fieldset[class] .hs-form-field{width:auto;float:none}
+.lp-form .hs-form fieldset .hs-form-field .input{margin:0}
+.lp-form .hs-form fieldset[class] .hs-input:not([type=checkbox]):not([type=radio]){width:100%}
+/* 16px text in every visible field on all screens (stops iOS zooming in on focus). */
+.lp-form .hs-form fieldset[class] input.hs-input:not([type=checkbox]):not([type=radio]):not([type=hidden]),
+.lp-form .hs-form fieldset[class] select.hs-input:not([multiple]):not([size]),
+.lp-form .hs-form fieldset[class] textarea.hs-input{font-size:16px;line-height:20px}
+.lp-form .hs-form select.hs-input{appearance:none;-webkit-appearance:none;padding-inline-end:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23121d21'%3E%3Cpath d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:20px;background-position:right 12px center}
+.lp-form .hs-form textarea.hs-input{min-height:96px;resize:vertical}
+/* HubSpot gives the phone wrapper the hs-input class too; strip the input look from the wrapper. */
+.lp-form .hs-form fieldset[class] div.hs-input.hs-fieldtype-intl-phone{display:flex;gap:var(--spacing-md);height:auto;padding:0;border:0;border-radius:0;background:none}
+.lp-form .hs-form fieldset[class] .hs-fieldtype-intl-phone select.hs-input{width:45%;flex:none}
+.lp-form .hs-form fieldset[class] .hs-fieldtype-intl-phone input.hs-input{flex:1;min-width:0}
+.lp-form .hs-form input[type=email],.lp-form .hs-form input[type=tel]{direction:ltr;text-align:left}
+.lp-form .hs-form ::placeholder{color:var(--input-text-placeholder);font-weight:500}
+.lp-form .hs-form .hs-error-msgs{list-style:none;padding:0}
+.lp-form .hs-form .hs-error-msg{font-family:var(--font-heading);font-weight:500;font-size:12px;line-height:16px;color:var(--input-text-critical)}
+.lp-form .hs-form .hs_submit{margin-top:var(--space-24)}
+.lp-form .hs-form .actions{margin:0;padding:0}
+.lp-form .submitted-message{font-family:var(--font-heading);font-weight:600;font-size:16px;line-height:24px;color:var(--text-brand)}
+.lp-form .hs_error_rollup{margin-top:var(--spacing-lg)}
+
+/* ---------- Numbers (question cards and the connected list) ---------- */
+.rc-num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--space-40);height:var(--space-40);border-radius:var(--radius-sm);background:var(--bg-brand);color:var(--text-inverse);font-family:var(--font-heading);font-weight:600;font-size:16px;line-height:24px}
+
+/* ---------- Check in 30 seconds ---------- */
+.rc-questions{list-style:none;padding:0}
+.rc-question{gap:var(--spacing-lg);background:var(--bg-surface-primary);border:1px solid var(--border-primary)}
+.rc-question .lp-card__title{font-size:18px;line-height:28px}
+.rc-strip{margin-top:var(--space-32)}
+
+/* ---------- What connected means ---------- */
+.rc-split{gap:var(--space-48);align-items:stretch}
+.rc-split__media{position:relative;min-height:520px}
+.rc-split__media img{position:absolute;inset:0;object-position:center 30%}
+.rc-list{display:flex;flex-direction:column;gap:var(--space-20);margin-top:var(--space-32);padding:0;list-style:none}
+.rc-list li{display:flex;gap:var(--spacing-xl)}
+.rc-list__title{font-family:var(--font-heading);font-weight:600;font-size:18px;line-height:28px}
+.rc-list__text{margin-top:var(--spacing-xs);color:var(--text-secondary)}
+.rc-note{margin-top:var(--space-32);padding:var(--space-20) var(--space-24);border-radius:var(--radius-lg);background:var(--bg-surface-secondary);font-size:14px;line-height:20px;color:var(--text-secondary)}
+
+/* ---------- How we help: dark band over a photo ---------- */
+.rc-band .lp-hero__bg img{object-position:center 40%}
+.rc-band .lp-hero__bg::after{opacity:.85}
+.rc-help{border-color:var(--border-on-dark);background:color-mix(in srgb,var(--bg-surface-dark) 45%,transparent)}
+.rc-actions{margin-top:var(--space-40)}
+
+/* ---------- Steps: plain white cards on grey ---------- */
+.rc-step{gap:var(--spacing-md);background:var(--bg-surface-primary)}
+.rc-step::before,.rc-step::after{display:none}
+.rc-step .lp-step__label{text-transform:uppercase;color:var(--text-tertiary)}
+
+/* ---------- Webinar line and FAQ ---------- */
+.rc-webinar{max-width:820px;margin:0 auto var(--space-80)}
+.rc-faq{max-width:820px;margin-inline:auto}
+.rc-faq .lp-accordion{border:1px solid var(--border-primary);border-radius:var(--radius-md)}
+.rc-faq .lp-accordion+.lp-accordion{margin-top:var(--spacing-lg)}
+.rc-faq .lp-accordion summary{align-items:center;padding:var(--spacing-xl) var(--space-20)}
+.rc-faq .lp-accordion__body{margin-top:calc(var(--spacing-sm) * -1);padding:0 var(--space-20) var(--space-20)}
+
+/* ---------- Closing CTA and footer ---------- */
+.rc-cta .lp-hero__bg img{object-position:center 60%}
+.rc-cta .lp-hero__bg::after{opacity:.8}
+.rc-footer{padding-block:var(--space-32);border-top:1px solid var(--border-dark)}
+.rc-footer__legal{font-size:14px;line-height:20px;color:var(--text-placeholder)}
+.rc-footer__legal a{color:var(--text-brand-secondary);text-decoration:underline}
+
+/* ---------- Thank-you page ---------- */
+.rc-thanks-more{margin-top:var(--space-40)}
+
+/* ---------- Responsive ---------- */
+@media (min-width:1101px){
+  .rc-split{grid-template-columns:minmax(0,460fr) minmax(0,584fr)}
+}
+@media (max-width:1100px){
+  .rc-hero{grid-template-columns:minmax(0,1fr);padding:var(--space-56) var(--space-24)}
+  .rc-hero .lp-hero__title{font-size:36px;line-height:44px}
+  @supports (background:color-mix(in srgb,red 50%,transparent)){
+    /* The form drops under the copy, so the photo darkens evenly. */
+    .rc-hero .lp-hero__bg::after{background:linear-gradient(180deg,color-mix(in srgb,var(--bg-dark-top) 92%,transparent) 0%,color-mix(in srgb,var(--bg-surface-dark) 86%,transparent) 100%)}
+  }
+  .rc-split__media{min-height:0;aspect-ratio:4/3}
+}
+@media (max-width:760px){
+  .rc-header__meta{display:none}
+  .rc-header{padding-inline:var(--space-20)}
+  .rc-header .lp-header__logo img{height:36px}
+  .rc-header .lp-btn{padding-inline:var(--spacing-lg)}
+  .rc-hero{padding:var(--space-40) var(--space-20)}
+  .rc-hero .lp-hero__title{font-size:30px;line-height:40px}
+  .rc-hero .lp-hero__text{margin-top:var(--space-20);font-size:16px;line-height:24px}
+  .rc-facts{gap:var(--spacing-lg)}
+  .rc-fact{padding:var(--spacing-lg) var(--spacing-xl)}
+  .lp-form .hs-form fieldset.form-columns-2{grid-template-columns:minmax(0,1fr)}
+  .rc-split{gap:var(--space-32)}
+  .rc-webinar{margin-bottom:var(--space-56)}
+  .rc-faq .lp-accordion summary{padding:var(--spacing-xl)}
+  .rc-faq .lp-accordion__body{padding:0 var(--spacing-xl) var(--spacing-xl)}
+}
+@media (max-width:480px){
+  .rc-facts{grid-template-columns:minmax(0,1fr)}
+}
+
+/* iPhone rendering (lesson from the Saudization and webinar pages): switch off the design system's large
+   filter and backdrop blurs, and redraw each glow as a soft radial fade of the same gradient. */
+.lp-glow,.lp-glow--soft,.lp-glow--dark{filter:none}
+.lp-glow::before{inset:-25%;opacity:.5;clip-path:none;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
+.lp-card,.lp-info--dark{-webkit-backdrop-filter:none;backdrop-filter:none}
