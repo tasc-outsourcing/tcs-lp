@@ -153,6 +153,10 @@
     {
       "source": "/e-invoicing-readiness-check/thank-you/",
       "destination": "/e-invoicing-readiness-check/thank-you/index.html"
+    },
+    {
+      "source": "/pro-services-uae/",
+      "destination": "/pro-services-uae/index.html"
     }
   ],
   "redirects": [
@@ -264,6 +268,11 @@
     {
       "source": "/e-invoicing-readiness-check/thank-you",
       "destination": "/e-invoicing-readiness-check/thank-you/",
+      "permanent": false
+    },
+    {
+      "source": "/pro-services-uae",
+      "destination": "/pro-services-uae/",
       "permanent": false
     }
   ]
