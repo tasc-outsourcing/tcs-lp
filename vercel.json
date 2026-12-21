@@ -157,6 +157,10 @@
     {
       "source": "/pro-services-uae/",
       "destination": "/pro-services-uae/index.html"
+    },
+    {
+      "source": "/payroll-outsourcing-uae/",
+      "destination": "/payroll-outsourcing-uae/index.html"
     }
   ],
   "redirects": [
@@ -273,6 +277,11 @@
     {
       "source": "/pro-services-uae",
       "destination": "/pro-services-uae/",
+      "permanent": false
+    },
+    {
+      "source": "/payroll-outsourcing-uae",
+      "destination": "/payroll-outsourcing-uae/",
       "permanent": false
     }
   ]
