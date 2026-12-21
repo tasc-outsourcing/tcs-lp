@@ -94,3 +94,10 @@ body.lp{margin:0}
 
 /* UAE PRO page: note under the stats band */
 .pro-stat-note{margin-top:var(--space-24);text-align:center;font-size:14px;line-height:20px;color:var(--text-inverse);opacity:.75}
+
+/* Header contact links, styled to match the lp.tascoutsourcing.com header */
+.pro-hdr-link{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-weight:700;font-size:14px;line-height:20px;color:var(--text-brand);text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap}
+.pro-hdr-link:hover{background:var(--bg-surface-secondary)}
+.pro-hdr-ic{width:20px;height:20px;flex:none}
+.lp-header__actions{gap:10px}
+@media (max-width:1100px){.pro-hdr-link span{display:none}.pro-hdr-link{padding:10px 8px}}
